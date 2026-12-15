@@ -72,6 +72,10 @@ const socials = [
 
 export default function Footer() {
   const [fire, setFire] = useState(false);
+  const [nlName, setNlName] = useState('');
+  const [nlEmail, setNlEmail] = useState('');
+  const [nlErr, setNlErr] = useState('');
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     const check = () => setFire(document.documentElement.classList.contains('fire'));
@@ -141,20 +145,31 @@ export default function Footer() {
           <div>
             <h4 className="font-bold text-tec-navy dark:text-white mb-3 text-sm">Newsletter</h4>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Subscribe to our Newsletter & Event right now to be updated.</p>
-            <div className="flex gap-2 mb-3">
-              <div className="flex-1 flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5">
-                <svg className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                <input type="text" placeholder="Name" className="bg-transparent text-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 outline-none w-full" />
+            {done ? (
+              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-sm text-emerald-700 dark:text-emerald-300">
+                Thank you{nlName ? `, ${nlName}` : ''}! Your email app opened with the sign-up request. Press send to complete your subscription.
+                <button type="button" onClick={() => setDone(false)} className="block mt-2 text-xs underline">Use a different email</button>
               </div>
-              <div className="flex-1 flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5">
-                <svg className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                <input type="email" placeholder="Email" className="bg-transparent text-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 outline-none w-full" />
-              </div>
-            </div>
-            <button className="w-full tec-btn-primary justify-center text-xs py-3 tracking-widest rounded-full">
-              SIGN UP NEWSLETTER
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-            </button>
+            ) : (
+              <form noValidate onSubmit={(e) => {
+                e.preventDefault();
+                if (!/^\S+@\S+\.\S+$/.test(nlEmail)) { setNlErr('Please enter a valid email address.'); return; }
+                setNlErr('');
+                const body = `Please add me to the TEC newsletter and event updates.\n\nName: ${nlName || '-'}\nEmail: ${nlEmail}`;
+                window.location.href = `mailto:info@tadpoletec.com?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent(body)}`;
+                setDone(true);
+              }}>
+                <div className="flex gap-2 mb-2">
+                  <input type="text" value={nlName} onChange={(e) => setNlName(e.target.value)} placeholder="Name" aria-label="Name" className="flex-1 min-w-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5 text-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 outline-none focus:border-tec-cyan" />
+                  <input type="email" value={nlEmail} onChange={(e) => setNlEmail(e.target.value)} placeholder="Email" aria-label="Email" className="flex-1 min-w-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5 text-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 outline-none focus:border-tec-cyan" />
+                </div>
+                {nlErr && <p className="text-xs text-red-500 mb-2">{nlErr}</p>}
+                <button type="submit" className="w-full tec-btn-primary justify-center text-xs py-3 tracking-widest rounded-full">
+                  SIGN UP NEWSLETTER
+                </button>
+                <p className="text-[11px] text-gray-400 mt-2">Unsubscribe anytime by emailing us. See our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
+              </form>
+            )}
           </div>
         </div>
 
