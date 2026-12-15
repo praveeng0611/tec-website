@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
 /* ─── ICONS (inline SVGs to avoid extra deps) ─── */
@@ -96,6 +97,11 @@ function useCounter(target, duration = 1800) {
   }, [target, duration]);
   return { count, ref };
 }
+
+const CarStage = dynamic(() => import('../components/CarStage'), {
+  ssr: false,
+  loading: () => <div className="h-[430px] lg:h-[640px] rounded-3xl bg-tec-navy/90" />,
+});
 
 /* ─── HERO SLIDER ─── */
 // Unsplash images — free to use under Unsplash License (no attribution required)
@@ -362,43 +368,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── INDUSTRIAL CTA ── */}
-      <section className="py-16 bg-tec-light dark:bg-tec-dark-card">
+      {/* ── INDUSTRIAL CTA + INTERACTIVE 3D CAR ── */}
+      <section className="py-20 bg-tec-light dark:bg-tec-dark-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-white dark:bg-tec-dark-bg shadow-lg border border-tec-blue/10 dark:border-tec-cyan/10">
-
-            {/* Left — Car chassis image placeholder */}
-            <div className="bg-gradient-to-br from-tec-blue/10 to-tec-cyan/5 dark:from-tec-dark-card dark:to-tec-blue/20 h-64 lg:h-auto flex items-center justify-center relative overflow-hidden p-8">
-              {/* Geometric car chassis SVG representation */}
-              <svg viewBox="0 0 400 220" className="w-full max-w-sm opacity-80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Simple car silhouette */}
-                <ellipse cx="120" cy="180" rx="35" ry="35" stroke="#29ABE2" strokeWidth="6" fill="none"/>
-                <ellipse cx="280" cy="180" rx="35" ry="35" stroke="#29ABE2" strokeWidth="6" fill="none"/>
-                <ellipse cx="120" cy="180" rx="15" ry="15" stroke="#1B4080" strokeWidth="3" fill="none"/>
-                <ellipse cx="280" cy="180" rx="15" ry="15" stroke="#1B4080" strokeWidth="3" fill="none"/>
-                <path d="M50 155 L50 100 L160 55 L240 55 L360 100 L360 155 Z" stroke="#1B4080" strokeWidth="3" fill="rgba(27,64,128,0.1)" strokeLinejoin="round"/>
-                <path d="M85 145 L315 145" stroke="#29ABE2" strokeWidth="2"/>
-                <path d="M160 55 L150 100 M240 55 L250 100" stroke="#29ABE2" strokeWidth="2" strokeDasharray="4,3"/>
-                <rect x="170" y="65" width="60" height="35" rx="3" stroke="#29ABE2" strokeWidth="1.5" fill="rgba(41,171,226,0.1)"/>
-                <path d="M50 120 L360 120" stroke="#1B4080" strokeWidth="1" strokeDasharray="6,4" opacity="0.5"/>
-              </svg>
-              <div className="absolute bottom-4 left-4 right-4">
-                <Link href="/products" className="tec-btn-primary text-xs tracking-widest w-full justify-center">
-                  DISCOVER MORE <ArrowUpRight />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right */}
-            <div className="p-10 flex flex-col justify-center">
-              <h2 className="text-2xl lg:text-3xl font-800 text-tec-navy dark:text-white mb-5 leading-snug">
+          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-end mb-10">
+            <div>
+              <div className="tec-tag mb-4 inline-flex">Interactive Showcase</div>
+              <h2 className="text-3xl lg:text-4xl font-800 text-tec-navy dark:text-white leading-snug">
                 Innovate. <span className="text-tec-cyan">Trusted industrial service provider.</span>
               </h2>
-              <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+            </div>
+            <div>
+              <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-5">
                 At Tadpole Engineering Consultancy, we pride ourselves on being a trusted industrial service provider. Specializing in hot stamping parts manufacturing and the design of mechanical and automotive products, we deliver precision, quality, and innovation. Our dedicated team ensures each project meets the highest industry standards, fostering long-term partnerships with our clients.
               </p>
+              <Link href="/products" className="tec-btn-primary text-xs tracking-widest inline-flex">
+                DISCOVER MORE <ArrowUpRight />
+              </Link>
             </div>
           </div>
+          <CarStage />
         </div>
       </section>
 
