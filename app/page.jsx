@@ -106,7 +106,7 @@ const heroSlides = [
     sub: 'Precision forming from 270 MPa to 1200 MPa tensile steel',
   },
   {
-    img: 'https://images.unsplash.com/photo-1787181875081-1fd9df91b2ce?w=900&q=80&fit=crop&auto=format',
+    img: 'https://images.unsplash.com/photo-1654096276130-32b6f6a3c8da?w=900&q=80&fit=crop&auto=format',
     label: 'Advanced Manufacturing',
     sub: 'Ultra-high-strength automotive body panels',
   },
