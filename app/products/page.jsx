@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import ProductGrid from '../../components/ProductGrid';
+import { ParallaxBg } from '../../components/motion';
+import { u, PHOTO } from '../../components/media';
 
 const products = [
   {
@@ -80,11 +83,7 @@ export default function ProductsPage() {
     <div className="pt-20 bg-white dark:bg-tec-dark-bg">
 
       {/* ── PAGE HERO ── */}
-      <section className="relative bg-tec-navy dark:bg-tec-dark-bg py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 right-10 w-72 h-72 rounded-full border border-tec-cyan" />
-          <div className="absolute bottom-0 left-20 w-48 h-48 rounded-full border border-tec-blue" />
-        </div>
+      <ParallaxBg src={u(PHOTO.floor, 1800)} className="py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="tec-tag mb-4 inline-flex">Our Products</div>
           <h1 className="text-4xl lg:text-6xl font-black text-white leading-tight mb-6">
@@ -95,45 +94,12 @@ export default function ProductsPage() {
             From sunroof systems and BIW sheet metal, to hot stamping, wire-formed parts, and coating technologies — TEC delivers end-to-end automotive manufacturing solutions.
           </p>
         </div>
-      </section>
+      </ParallaxBg>
 
       {/* ── PRODUCT GRID ── */}
       <section className="py-20 bg-white dark:bg-tec-dark-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((p) => (
-              <div
-                key={p.id}
-                className="flex flex-col rounded-2xl overflow-hidden border border-tec-blue/10 dark:border-tec-cyan/10 hover:border-tec-cyan/40 transition-all shadow-sm hover:shadow-md group"
-              >
-                {/* Header */}
-                <div className="bg-gradient-to-br from-tec-blue to-tec-navy dark:from-[#0F2547] dark:to-tec-dark-bg p-6">
-                  <div className="text-tec-cyan text-xs font-bold tracking-[0.15em] uppercase mb-2">{p.tag}</div>
-                  <h3 className="text-white font-bold text-base leading-snug">{p.title}</h3>
-                </div>
-
-                {/* Body */}
-                <div className="flex-1 bg-tec-light dark:bg-tec-dark-card p-6 flex flex-col">
-                  <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-5">{p.desc}</p>
-                  <ul className="space-y-1.5 mb-6">
-                    {p.specs.map((s) => (
-                      <li key={s} className="flex items-center gap-2 text-tec-navy dark:text-gray-300 text-xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-tec-cyan flex-shrink-0" />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/contact"
-                    className="mt-auto self-start inline-flex items-center gap-2 text-tec-cyan font-semibold text-sm hover:gap-3 transition-all"
-                  >
-                    Request a quote
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProductGrid products={products} />
         </div>
       </section>
 

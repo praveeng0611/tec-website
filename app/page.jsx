@@ -98,6 +98,9 @@ function useCounter(target, duration = 1800) {
   return { count, ref };
 }
 
+import PlantGallery from '../components/PlantGallery';
+import TrustStrip from '../components/TrustStrip';
+
 const CarStage = dynamic(() => import('../components/CarStage'), {
   ssr: false,
   loading: () => <div className="h-[430px] lg:h-[640px] rounded-3xl bg-tec-navy/90" />,
@@ -277,36 +280,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── FACTORY PHOTO GALLERY ── */}
-      <section className="py-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-3 gap-3">
-            {[
-              {
-                src: 'https://images.unsplash.com/photo-1717386255767-52643970d483?w=600&q=80&fit=crop&auto=format',
-                alt: 'Industrial stamping press',
-              },
-              {
-                src: 'https://images.unsplash.com/photo-1685302863485-e1a2af4a637f?w=600&q=80&fit=crop&auto=format',
-                alt: 'Manufacturing plant machinery',
-              },
-              {
-                src: 'https://images.unsplash.com/photo-1764185800646-f75f7e16e465?w=600&q=80&fit=crop&auto=format',
-                alt: 'Industrial factory floor',
-              },
-            ].map((img, i) => (
-              <div key={i} className="rounded-xl h-52 lg:h-72 overflow-hidden">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PlantGallery />
+      <TrustStrip />
 
       {/* ── GLOBAL REACH ── */}
       <section className="py-20 bg-white dark:bg-tec-dark-bg text-center overflow-hidden">
