@@ -3,8 +3,20 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
-const support = ['Ticket support', 'Help Center', 'FAQ', 'Contact Us', 'Community'];
-const company = ['About Us', 'Leadership', 'Career', 'News & Article', 'Legal Notice'];
+const support = [
+  { label: 'Ticket support', href: '/ticket-support' },
+  { label: 'Help Center', href: '/help-center' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact Us', href: '/contact' },
+  { label: 'Community', href: '/community' },
+];
+const company = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Leadership', href: '/leadership' },
+  { label: 'Career', href: '/careers' },
+  { label: 'News & Article', href: '/news' },
+  { label: 'Legal Notice', href: '/legal-notice' },
+];
 
 const socials = [
   {
@@ -76,12 +88,10 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <Image src={fire ? '/logo-fire.svg' : '/logo-blue.svg'} alt="Tadpole Engineering" width={60} height={60} className="object-contain" />
-              <div>
-                <div className="font-black text-base tracking-widest text-tec-navy dark:text-white uppercase">TADPOLE</div>
-                <div className="text-[10px] tracking-[0.25em] text-tec-blue dark:text-tec-cyan uppercase font-semibold">ENGINEERING</div>
-              </div>
+            <div className="mb-4">
+              <Link href="/" aria-label="Tadpole Engineering home">
+                <Image src={fire ? '/logo-fire.png' : '/logo-blue.png'} alt="Tadpole Engineering" width={160} height={155} className="object-contain h-28 w-auto" />
+              </Link>
             </div>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">Make way for your leap</p>
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -104,9 +114,9 @@ export default function Footer() {
             <h4 className="font-bold text-tec-navy dark:text-white mb-4 text-sm">Support</h4>
             <ul className="space-y-2.5">
               {support.map((item) => (
-                <li key={item} className="flex items-center gap-2">
+                <li key={item.label} className="flex items-center gap-2">
                   <span className="w-1 h-1 rounded-full bg-tec-cyan flex-shrink-0" />
-                  <Link href="#" className="text-sm text-gray-500 dark:text-gray-400 hover:text-tec-cyan transition-colors">{item}</Link>
+                  <Link href={item.href} className="text-sm text-gray-500 dark:text-gray-400 hover:text-tec-cyan transition-colors">{item.label}</Link>
                 </li>
               ))}
             </ul>
@@ -116,9 +126,9 @@ export default function Footer() {
             <h4 className="font-bold text-tec-navy dark:text-white mb-4 text-sm">Company</h4>
             <ul className="space-y-2.5">
               {company.map((item) => (
-                <li key={item} className="flex items-center gap-2">
+                <li key={item.label} className="flex items-center gap-2">
                   <span className="w-1 h-1 rounded-full bg-tec-cyan flex-shrink-0" />
-                  <Link href="#" className="text-sm text-gray-500 dark:text-gray-400 hover:text-tec-cyan transition-colors">{item}</Link>
+                  <Link href={item.href} className="text-sm text-gray-500 dark:text-gray-400 hover:text-tec-cyan transition-colors">{item.label}</Link>
                 </li>
               ))}
             </ul>
@@ -147,11 +157,11 @@ export default function Footer() {
         <div className="border-t border-gray-200 dark:border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gray-400">Copyright &copy; {new Date().getFullYear()} Tadpole Engineering Consultancy Pvt Ltd. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="#" className="text-xs text-gray-400 hover:text-tec-cyan transition-colors">Terms of use</Link>
+            <Link href="/terms" className="text-xs text-gray-400 hover:text-tec-cyan transition-colors">Terms of use</Link>
             <span className="text-gray-300 dark:text-gray-700">|</span>
-            <Link href="#" className="text-xs text-gray-400 hover:text-tec-cyan transition-colors">Privacy Policy</Link>
+            <Link href="/privacy" className="text-xs text-gray-400 hover:text-tec-cyan transition-colors">Privacy Policy</Link>
             <span className="text-gray-300 dark:text-gray-700">|</span>
-            <Link href="#" className="text-xs text-gray-400 hover:text-tec-cyan transition-colors">Cookie Policy</Link>
+            <Link href="/cookies" className="text-xs text-gray-400 hover:text-tec-cyan transition-colors">Cookie Policy</Link>
           </div>
         </div>
       </div>

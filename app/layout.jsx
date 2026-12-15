@@ -95,7 +95,7 @@ const jsonLd = {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/logo-blue.svg`,
+        url: `${SITE_URL}/logo-blue.png`,
         width: 60,
         height: 60,
       },

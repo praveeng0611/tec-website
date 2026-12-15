@@ -59,7 +59,7 @@ export default function Navbar() {
     localStorage.setItem('tec-color', next ? 'fire' : 'blue');
   };
 
-  const logoSrc = fire ? '/logo-fire.svg' : '/logo-blue.svg';
+  const logoSrc = fire ? '/logo-fire.png' : '/logo-blue.png';
 
   return (
     <>
@@ -72,19 +72,15 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
 
             {/* ── Logo ── */}
-            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+            <Link href="/" className="flex items-center flex-shrink-0" aria-label="Tadpole Engineering home">
               <Image
                 src={logoSrc}
                 alt="Tadpole Engineering"
-                width={60}
-                height={60}
-                className="object-contain"
+                width={160}
+                height={155}
+                className="object-contain h-16 w-auto"
                 priority
               />
-              <div className="leading-tight">
-                <div className="font-black text-base tracking-widest text-tec-navy dark:text-white uppercase">TADPOLE</div>
-                <div className="text-[10px] tracking-[0.25em] text-tec-blue dark:text-tec-cyan uppercase font-semibold">ENGINEERING</div>
-              </div>
             </Link>
 
             {/* ── Desktop Nav Links ── */}
