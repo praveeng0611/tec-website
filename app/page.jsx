@@ -101,7 +101,7 @@ function useCounter(target, duration = 1800) {
 // Unsplash images — free to use under Unsplash License (no attribution required)
 const heroSlides = [
   {
-    img: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=900&q=80&fit=crop&auto=format',
+    img: 'https://images.unsplash.com/photo-1717386255773-1e3037c81788?w=900&q=80&fit=crop&auto=format',
     label: 'Sheet Metal Stamping',
     sub: 'Precision forming from 270 MPa to 1200 MPa tensile steel',
   },
