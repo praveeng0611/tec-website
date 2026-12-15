@@ -36,7 +36,7 @@ const FAQ = [
   { q: 'How do I request a quotation?', a: 'Choose "Quotation / RFQ", add the part name or number, expected annual volume, material, and attach your drawing when you email the ticket.', k: ['quote', 'quotation', 'rfq', 'price', 'cost', 'enquiry'] },
   { q: 'What materials and strengths can you form?', a: 'Ferrous and non-ferrous metals from 270 MPa to 1200 MPa tensile strength, including hot stamping.', k: ['material', 'strength', 'mpa', 'steel', 'aluminium', 'hot stamping'] },
   { q: 'Which certifications do you hold?', a: 'IATF 16949 and ISO 9001. See the Sustainability page for environmental and safety standards.', k: ['certificate', 'certification', 'iatf', 'iso', 'quality system'] },
-  { q: 'Where are your plants?', a: 'Chennai, Pune and NCR. The Find Us page lists addresses and contacts.', k: ['plant', 'location', 'address', 'visit', 'audit'] },
+  { q: 'Where are your plants?', a: 'Chennai, Pune and NCR. The Contact page lists addresses and contacts.', k: ['plant', 'location', 'address', 'visit', 'audit'] },
   { q: 'A part was rejected. What should I include?', a: 'Part number, lot or batch, quantity affected, defect description, photos and your inspection report. This lets us start containment quickly.', k: ['reject', 'defect', 'quality', 'complaint', 'ncr', 'rework'] },
   { q: 'How do I report a delivery problem?', a: 'Choose "Delivery & logistics" and include the PO number, expected and actual dates, and quantities affected.', k: ['delivery', 'late', 'shortage', 'dispatch', 'transport', 'po'] },
 ];
@@ -339,7 +339,7 @@ export default function TicketSystem() {
                 <div className="font-bold text-tec-navy dark:text-white mb-3">Prefer to talk?</div>
                 <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-tec-cyan mb-2"><Mail className="w-4 h-4 text-tec-cyan" />{EMAIL}</a>
                 <Link href="/contact" className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-tec-cyan mb-2"><Phone className="w-4 h-4 text-tec-cyan" />Phone numbers on Contact page</Link>
-                <Link href="/find-us" className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-tec-cyan"><ChevronRight className="w-4 h-4 text-tec-cyan" />Find our plants</Link>
+                <Link href="/contact" className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-tec-cyan"><ChevronRight className="w-4 h-4 text-tec-cyan" />Find our plants</Link>
               </div>
             </aside>
           </div>

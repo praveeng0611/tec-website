@@ -9,7 +9,6 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Products', href: '/products' },
   { label: 'Sustainability', href: '/sustainability' },
-  { label: 'Find Us', href: '/find-us' },
   { label: 'Contact', href: '/contact' },
 ];
 

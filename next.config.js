@@ -18,6 +18,10 @@ const nextConfig = {
   },
 
   // Security and performance headers
+  async redirects() {
+    return [{ source: '/find-us', destination: '/contact', permanent: true }];
+  },
+
   async headers() {
     return [
       {

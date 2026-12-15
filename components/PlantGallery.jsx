@@ -1,6 +1,6 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, MoveHorizontal } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { u, PHOTO } from './media';
 import { Reveal, SampleBadge } from './motion';
 
@@ -16,29 +16,6 @@ const SHOTS = [
   { id: PHOTO.blueprint, plant: 'NCR', t: 'Design and engineering', h: '' },
 ];
 const TABS = ['All', 'Chennai', 'Pune', 'NCR'];
-
-function BeforeAfter() {
-  const [pos, setPos] = useState(50);
-  const box = useRef(null);
-  const move = useCallback((x) => { const r = box.current.getBoundingClientRect(); setPos(Math.max(4, Math.min(96, ((x - r.left) / r.width) * 100))); }, []);
-  const drag = (e) => { e.preventDefault(); const mv = (ev) => move(ev.touches ? ev.touches[0].clientX : ev.clientX); const up = () => { window.removeEventListener('mousemove', mv); window.removeEventListener('touchmove', mv); window.removeEventListener('mouseup', up); window.removeEventListener('touchend', up); }; window.addEventListener('mousemove', mv); window.addEventListener('touchmove', mv); window.addEventListener('mouseup', up); window.addEventListener('touchend', up); mv(e); };
-  return (
-    <div ref={box} onMouseDown={drag} onTouchStart={drag} className="relative h-[320px] sm:h-[460px] rounded-3xl overflow-hidden select-none cursor-ew-resize shadow-2xl border border-tec-cyan/15">
-      <img src={u(PHOTO.sparks, 1400)} alt="Finished component" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
-      <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <img src={u(PHOTO.shop, 1400)} alt="Raw material" className="absolute inset-0 w-full h-full object-cover grayscale contrast-110" draggable={false} />
-        <div className="absolute inset-0 bg-tec-navy/30" />
-      </div>
-      <span className="tec-sample">Sample</span>
-      <span className="absolute z-10 bottom-4 left-4 px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-tec-navy/80 text-white">RAW STEEL</span>
-      <span className="absolute z-10 bottom-4 right-4 px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-tec-cyan text-white">FINISHED PART</span>
-      <div className="absolute inset-y-0 z-10 w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,.8)]" style={{ left: `${pos}%` }}>
-        <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white text-tec-navy flex items-center justify-center shadow-xl"><MoveHorizontal className="w-5 h-5" /></span>
-      </div>
-      <input type="range" min="4" max="96" value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Before and after slider" className="sr-only" />
-    </div>
-  );
-}
 
 export default function PlantGallery() {
   const [tab, setTab] = useState('All');
@@ -76,13 +53,6 @@ export default function PlantGallery() {
           ))}
         </div>
 
-        <Reveal className="mt-20">
-          <div className="text-center mb-8">
-            <div className="tec-tag mb-3 inline-flex">From raw steel to finished part</div>
-            <h3 className="text-2xl lg:text-3xl font-black text-tec-navy dark:text-white">Drag to see the transformation.</h3>
-          </div>
-          <BeforeAfter />
-        </Reveal>
       </div>
 
       {lb !== null && list[lb] && (
