@@ -89,8 +89,12 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="mb-4">
-              <Link href="/" aria-label="Tadpole Engineering home">
-                <Image src={fire ? '/logo-fire.png' : '/logo-blue.png'} alt="Tadpole Engineering" width={160} height={155} className="object-contain h-28 w-auto" />
+              <Link href="/" className="flex items-center gap-3" aria-label="Tadpole Engineering home">
+                <Image src={fire ? '/logo-fire.png' : '/logo-blue.png'} alt="Tadpole Engineering logo" width={319} height={500} className="object-contain h-14 w-auto" />
+                <div className="leading-tight">
+                  <div className="font-black text-base tracking-widest text-tec-navy dark:text-white uppercase">TADPOLE</div>
+                  <div className="text-[10px] tracking-[0.25em] text-tec-blue dark:text-tec-cyan uppercase font-semibold">ENGINEERING</div>
+                </div>
               </Link>
             </div>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">Make way for your leap</p>

@@ -72,15 +72,19 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
 
             {/* ── Logo ── */}
-            <Link href="/" className="flex items-center flex-shrink-0" aria-label="Tadpole Engineering home">
+            <Link href="/" className="flex items-center gap-3 flex-shrink-0" aria-label="Tadpole Engineering home">
               <Image
                 src={logoSrc}
-                alt="Tadpole Engineering"
-                width={160}
-                height={155}
-                className="object-contain h-16 w-auto"
+                alt="Tadpole Engineering logo"
+                width={319}
+                height={500}
+                className="object-contain h-14 w-auto"
                 priority
               />
+              <div className="leading-tight">
+                <div className="font-black text-base tracking-widest text-tec-navy dark:text-white uppercase">TADPOLE</div>
+                <div className="text-[10px] tracking-[0.25em] text-tec-blue dark:text-tec-cyan uppercase font-semibold">ENGINEERING</div>
+              </div>
             </Link>
 
             {/* ── Desktop Nav Links ── */}

@@ -106,12 +106,12 @@ const heroSlides = [
     sub: 'Precision forming from 270 MPa to 1200 MPa tensile steel',
   },
   {
-    img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80&fit=crop&auto=format',
+    img: 'https://images.unsplash.com/photo-1764114908655-9a26d32750a0?w=900&q=80&fit=crop&auto=format',
     label: 'Advanced Manufacturing',
     sub: 'Ultra-high-strength automotive body panels',
   },
   {
-    img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=80&fit=crop&auto=format',
+    img: 'https://images.unsplash.com/photo-1730584476141-232435a40c32?w=900&q=80&fit=crop&auto=format',
     label: 'Precision Welding & Assembly',
     sub: 'Robotic MIG, Arc and resistance welding at scale',
   },
@@ -277,16 +277,16 @@ export default function HomePage() {
           <div className="grid grid-cols-3 gap-3">
             {[
               {
-                src: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&q=80&fit=crop&auto=format',
+                src: 'https://images.unsplash.com/photo-1717386255767-52643970d483?w=600&q=80&fit=crop&auto=format',
                 alt: 'Industrial stamping press',
               },
               {
-                src: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&fit=crop&auto=format',
-                alt: 'Precision manufacturing',
+                src: 'https://images.unsplash.com/photo-1685302863485-e1a2af4a637f?w=600&q=80&fit=crop&auto=format',
+                alt: 'Manufacturing plant machinery',
               },
               {
-                src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80&fit=crop&auto=format',
-                alt: 'Welding and fabrication',
+                src: 'https://images.unsplash.com/photo-1764185800646-f75f7e16e465?w=600&q=80&fit=crop&auto=format',
+                alt: 'Industrial factory floor',
               },
             ].map((img, i) => (
               <div key={i} className="rounded-xl h-52 lg:h-72 overflow-hidden">
