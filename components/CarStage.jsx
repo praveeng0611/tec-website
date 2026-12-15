@@ -456,7 +456,7 @@ export default function CarStage() {
     const ro = new ResizeObserver(resize); ro.observe(mount);
 
     /* picking */
-    const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); let ptr = null; let down = null; let hoverId = null;
+    const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); let ptr = null; let down = null; let hoverId = null; let pend = { id: null, t: 0 };
     const pick = () => {
       if (!ptr) return null;
       ndc.set(ptr.x, ptr.y); ray.setFromCamera(ndc, camera);
@@ -504,7 +504,10 @@ export default function CarStage() {
 
       // hover
       const picked = pick();
-      if (picked !== hoverId) { hoverId = picked; api.current.setHover(picked); dom.style.cursor = picked ? 'pointer' : 'grab'; }
+      const now = performance.now();
+      if (picked !== pend.id) pend = { id: picked, t: now };
+      // hover intent: wait briefly before popping, linger briefly before releasing
+      if (pend.id !== hoverId && now - pend.t > (pend.id ? 140 : 280)) { hoverId = pend.id; api.current.setHover(hoverId); dom.style.cursor = hoverId ? 'pointer' : 'grab'; }
       const focus = ui.hover || ui.selected;
       controls.autoRotate = !reduce && !focus && !ui.exploded;
 
@@ -517,7 +520,7 @@ export default function CarStage() {
         let target = ui.exploded ? 1 : 0;
         if (focus === p.id) target = 1;
         target = Math.max(target, intro);
-        const k = 110, c = 12.5;
+        const k = 30, c = 9.5;
         const steps = 2; const h = dt / steps;
         for (let s = 0; s < steps; s++) { p.v += ((target - p.x) * k - p.v * c) * h; p.x += p.v * h; }
         p.items.forEach((o) => {
@@ -526,7 +529,7 @@ export default function CarStage() {
         });
         // glow & edges
         const gk = focus === p.id ? 1 : 0;
-        p.glow = (p.glow || 0) + (gk - (p.glow || 0)) * Math.min(1, dt * 10);
+        p.glow = (p.glow || 0) + (gk - (p.glow || 0)) * Math.min(1, dt * 4.5);
         p.mats.forEach((m) => {
           if (m.userData.baseEmissive) { m.emissive.copy(m.userData.baseEmissive).lerp(accent, p.glow * 0.3); m.emissiveIntensity = m.userData.baseEI + p.glow * 0.3; }
         });
@@ -643,7 +646,7 @@ export default function CarStage() {
         <div className="relative h-[430px] sm:h-[520px] lg:h-[640px]">
           <div ref={mountRef} className="absolute inset-0" />
           {!ready && (<div className="absolute inset-0 flex items-center justify-center text-blue-100/60 text-xs tracking-[0.3em] uppercase pointer-events-none">Loading 3D</div>)}
-          <div ref={labelRef} className="pointer-events-none absolute left-0 top-0 opacity-0 transition-opacity duration-200 z-10">
+          <div ref={labelRef} className="pointer-events-none absolute left-0 top-0 opacity-0 transition-opacity duration-500 z-10">
             <div className="px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-tec-navy bg-tec-cyan shadow-[0_0_28px_rgba(56,189,248,0.6)] whitespace-nowrap">{info ? info.name : ''}</div>
             <div className="mx-auto w-px h-5 bg-tec-cyan/80" />
           </div>
